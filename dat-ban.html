@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Bàn - Tiệm Cà Phê Nhà Mèo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">🐾 Tiệm Cà Phê <span>Nhà Mèo</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="thuc-don.html">Thực đơn</a></li>
+                <li><a href="nha-meo.html">Nhà Mèo</a></li>
+                <li><a href="dat-ban.html" class="active">Đặt bàn</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Đặt Bàn <span>Trước</span></h1>
+            <p>Giữ góc ngồi ưng ý để thư giãn cùng 12 bé mèo tại quán</p>
+        </section>
+
+        <section class="container">
+            <div class="box-panel">
+                <h2 class="section-title">Form Đặt Bàn</h2>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="fullname">Họ và tên</label>
+                        <input type="text" id="fullname" placeholder="Nhập họ tên của bạn..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại</label>
+                        <input type="tel" id="phone" placeholder="Ví dụ: 0912345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Khu vực ngồi</label>
+                        <select id="area">
+                            <option value="Tầng 1 - Khu chơi với mèo">Tầng 1 - Khu thảm chơi với mèo</option>
+                            <option value="Tầng 2 - Góc học tập yên tĩnh">Tầng 2 - Góc học tập & làm việc</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Số lượng khách</label>
+                        <input type="number" id="guests" min="1" max="15" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="datetime">Ngày & Giờ đến</label>
+                        <input type="datetime-local" id="datetime" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Gửi Yêu Cầu Đặt Bàn</button>
+                </form>
+
+                <!-- Thông báo xác nhận -->
+                <div id="confirm-box"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Tiệm Cà Phê Nhà Mèo Hà Nội</strong> | Mở cửa: 08:00 - 22:00 hàng ngày</p>
+        <p>Địa chỉ: Quận Cầu Giấy, Hà Nội | Hotline: 0900 123 456</p>
+    </footer>
+
+    <script>
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const area = document.getElementById('area').value;
+            const guests = document.getElementById('guests').value;
+            const time = document.getElementById('datetime').value.replace('T', ' lúc ');
+
+            const confirmBox = document.getElementById('confirm-box');
+            confirmBox.style.display = 'block';
+            confirmBox.innerHTML = `
+                <h3>✅ Xác Nhận Đặt Bàn Thành Công!</h3>
+                <p><strong>Khách hàng:</strong> ${name} (${phone})</p>
+                <p><strong>Khu vực:</strong> ${area} - <strong>${guests} người</strong></p>
+                <p><strong>Thời gian:</strong> ${time}</p>
+                <p style="margin-top:8px;">Tiệm đã lưu thông tin và sẵn sàng đón tiếp bạn cùng các bé mèo nhé!</p>
+            `;
+            this.reset();
+        });
+    </script>
+</body>
+</html>
